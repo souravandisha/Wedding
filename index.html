@@ -13,7 +13,7 @@
       --pastel-blush: #f7e6e4;
       --pastel-sage: #e4ede6;
       --pastel-lavender: #ebe7f3;
-      --card-surface: rgba(255, 255, 255, 0.86);
+      --card-surface: rgba(255, 255, 255, 0.88);
       --text-primary: #3b3332;
       --text-muted: #766a68;
       --accent-rose: #c98a86;
@@ -27,46 +27,67 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+
     body {
-      min-height: 100vh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-primary);
       background:
         radial-gradient(circle at 12% 15%, var(--pastel-blush) 0%, transparent 45%),
         radial-gradient(circle at 88% 20%, var(--pastel-sage) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, var(--pastel-lavender) 0%, transparent 50%),
+        radial-gradient(circle at 50% 55%, var(--pastel-lavender) 0%, transparent 50%),
+        radial-gradient(circle at 20% 88%, var(--pastel-blush) 0%, transparent 45%),
         var(--bg-cream);
+    }
+
+    /* Full-height page sections */
+    .page-section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 16px;
+      padding: 20px 16px;
+      scroll-snap-align: start;
     }
 
     .invite-card {
       width: 100%;
       max-width: 440px;
+      min-height: calc(100dvh - 40px);
       background: var(--card-surface);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-soft);
       border-radius: 28px;
-      padding: 36px 22px;
+      padding: 32px 22px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(92, 72, 69, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      width: 100%;
     }
 
     .eyebrow {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--accent-sage);
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 8vw, 3.3rem);
+      font-size: clamp(2.3rem, 8vw, 3.2rem);
       font-weight: 600;
       line-height: 1.1;
       color: var(--text-primary);
@@ -81,20 +102,257 @@
     }
 
     .subtitle {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      max-width: 350px;
-      margin: 0 auto 20px;
-      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto 18px;
+      line-height: 1.55;
     }
 
-    /* Countdown to 26th Jan 2027 */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+      margin: 0 auto 20px;
+    }
+
+    /* Vertical 9:16 Invitation Card */
+    .video-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 13;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--pastel-blush), var(--pastel-lavender));
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(59, 51, 50, 0.08);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(59, 51, 50, 0.12);
+    }
+
+    .play-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(194, 128, 124, 0.25);
+      margin-bottom: 2px;
+    }
+
+    .play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 18px solid var(--accent-rose);
+      margin-left: 4px;
+    }
+
+    .card-tag {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      font-weight: 600;
+    }
+
+    .card-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+      max-width: 250px;
+    }
+
+    .card-pill {
+      background: #3b3332;
+      color: #ffffff;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #d79b97, #c2807c);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 13px 22px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(194, 128, 124, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(194, 128, 124, 0.36);
+    }
+
+    .helper-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--accent-sage);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-top: 6px;
+    }
+
+    .scroll-arrow {
+      font-size: 1rem;
+      line-height: 1;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* Page 2: Send Your Wishes */
+    .wishes-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .wishes-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .wishes-input,
+    .wishes-textarea {
+      width: 100%;
+      background: #fdfaf8;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wishes-input::placeholder,
+    .wishes-textarea::placeholder {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #8f8280;
+    }
+
+    .wishes-input:focus,
+    .wishes-textarea:focus {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 3px rgba(201, 138, 134, 0.14);
+    }
+
+    .wishes-textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .btn-wishes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      align-self: center;
+      margin-top: 6px;
+      background: #fdf9f6;
+      color: var(--text-primary);
+      border: 1.5px solid var(--accent-rose);
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-wishes:hover {
+      background: var(--accent-rose);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-wishes:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .wishes-status {
+      font-size: 0.86rem;
+      color: var(--accent-sage);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .wishes-status.error {
+      color: #b85c57;
+    }
+
+    /* Countdown anchored at the bottom of Page 2 */
+    .card-bottom {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
     .countdown-box {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--border-soft);
       border-radius: 20px;
       padding: 16px 12px;
-      margin-bottom: 24px;
     }
 
     .countdown-label {
@@ -150,200 +408,134 @@
       padding: 6px 0;
     }
 
-    .divider {
-      width: 60px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
-      margin: 0 auto 24px;
-    }
-
-    /* Vertical 9:16 Invitation Card */
-    .video-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 9 / 14;
-      border-radius: 22px;
-      overflow: hidden;
-      background: linear-gradient(160deg, var(--pastel-blush), var(--pastel-lavender));
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 12px 30px rgba(59, 51, 50, 0.08);
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 22px;
-      gap: 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(59, 51, 50, 0.12);
-    }
-
-    .play-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(194, 128, 124, 0.25);
-      margin-bottom: 4px;
-    }
-
-    .play-triangle {
-      width: 0;
-      height: 0;
-      border-top: 11px solid transparent;
-      border-bottom: 11px solid transparent;
-      border-left: 18px solid var(--accent-rose);
-      margin-left: 4px;
-    }
-
-    .card-tag {
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-sage);
-      font-weight: 600;
-    }
-
-    .card-heading {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.85rem;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--text-primary);
-      max-width: 260px;
-    }
-
-    .card-pill {
-      background: #3b3332;
-      color: #ffffff;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-top: 6px;
-    }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #d79b97, #c2807c);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 14px 24px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(194, 128, 124, 0.28);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(194, 128, 124, 0.36);
-    }
-
-    .helper-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
     .footer-note {
-      margin-top: 28px;
+      margin-top: 16px;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <main class="invite-card">
-    <p class="eyebrow">You Are Cordially Invited</p>
-    <h1>Sourav <span class="amp">&amp;</span> Isha</h1>
-    <p class="subtitle">
-      Together with our families, we joyfully invite you to celebrate our wedding. Open our video invitation below for all ceremony dates, timings, and venue details.
-    </p>
 
-    <!-- COUNTDOWN TO 26TH JAN 2027 -->
-    <section class="countdown-box" aria-label="Countdown to January 26, 2027">
-      <p class="countdown-label">Counting Down to 26 January 2027</p>
-      <div class="countdown-grid" id="countdown-grid">
-        <div class="time-unit">
-          <span class="time-value" id="days">--</span>
-          <span class="time-label">Days</span>
-        </div>
-        <div class="time-unit">
-          <span class="time-value" id="hours">--</span>
-          <span class="time-label">Hours</span>
-        </div>
-        <div class="time-unit">
-          <span class="time-value" id="minutes">--</span>
-          <span class="time-label">Mins</span>
-        </div>
-        <div class="time-unit">
-          <span class="time-value" id="seconds">--</span>
-          <span class="time-label">Secs</span>
-        </div>
+  <!-- FIRST PAGE: VIDEO INVITATION -->
+  <section class="page-section" id="page-video">
+    <div class="invite-card">
+      <div class="card-top">
+        <p class="eyebrow">You Are Cordially Invited</p>
+        <h1>Sourav <span class="amp">&amp;</span> Isha</h1>
+        <p class="subtitle">
+          Together with our families, we joyfully invite you to celebrate our wedding. Open our video invitation below for all ceremony dates, timings, and venue details.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- CLICKABLE VERTICAL INVITATION CARD -->
+        <a
+          class="video-card"
+          href="https://drive.google.com/file/d/1gCMTXGfpKboJMLIwlpQZKCmTE-eKqgzz/view?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer">
+          <div class="play-circle">
+            <div class="play-triangle"></div>
+          </div>
+          <span class="card-tag">Official Video Invitation</span>
+          <span class="card-heading">Tap to watch our wedding invite in Full HD</span>
+          <span class="card-pill">Play Video</span>
+        </a>
       </div>
-      <p class="countdown-celebrate" id="countdown-done" hidden>Today is the big day — 26 January 2027!</p>
-    </section>
 
-    <div class="divider"></div>
+      <div class="card-bottom">
+        <div class="actions">
+          <a
+            class="btn-primary"
+            href="https://drive.google.com/file/d/1gCMTXGfpKboJMLIwlpQZKCmTE-eKqgzz/view?usp=drivesdk"
+            target="_blank"
+            rel="noopener noreferrer">
+            Watch / Download Original Full-HD Video (180 MB)
+          </a>
+          <span class="helper-note">Opens in full quality without WhatsApp compression</span>
+        </div>
 
-    <!-- CLICKABLE VERTICAL INVITATION CARD -->
-    <a
-      class="video-card"
-      href="https://drive.google.com/file/d/1gCMTXGfpKboJMLIwlpQZKCmTE-eKqgzz/view?usp=drivesdk"
-      target="_blank"
-      rel="noopener noreferrer">
-      <div class="play-circle">
-        <div class="play-triangle"></div>
+        <a class="scroll-cue" href="#page-wishes">
+          <span>Send Wishes</span>
+          <span class="scroll-arrow">&#8595;</span>
+        </a>
       </div>
-      <span class="card-tag">Official Video Invitation</span>
-      <span class="card-heading">Tap to watch our wedding invite in Full HD</span>
-      <span class="card-pill">Play Video</span>
-    </a>
-
-    <!-- DIRECT FULL-QUALITY LINK BUTTON -->
-    <div class="actions">
-      <a
-        class="btn-primary"
-        href="https://drive.google.com/file/d/1gCMTXGfpKboJMLIwlpQZKCmTE-eKqgzz/view?usp=drivesdk"
-        target="_blank"
-        rel="noopener noreferrer">
-        Watch / Download Original Full-HD Video (180 MB)
-      </a>
-      <span class="helper-note">Opens in full quality without WhatsApp compression</span>
     </div>
+  </section>
 
-    <p class="footer-note">We can’t wait to celebrate with you!</p>
-  </main>
+  <!-- SECOND PAGE: SEND YOUR WISHES + COUNTDOWN AT BOTTOM -->
+  <section class="page-section" id="page-wishes">
+    <div class="invite-card">
+      <div class="card-top">
+        <p class="eyebrow">For Sourav &amp; Isha</p>
+        <h2 class="wishes-title">SEND YOUR WISHES</h2>
+
+        <div class="divider"></div>
+
+        <form class="wishes-form" id="wishes-form" action="https://formsubmit.co/ajax/souravgarg78392@gmail.com" method="POST">
+          <input type="hidden" name="_cc" value="bhutoria.isha@gmail.com" />
+          <input type="hidden" name="_subject" value="New Wedding Wish for Sourav & Isha!" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+
+          <input
+            class="wishes-input"
+            type="text"
+            name="Guest Name"
+            placeholder="Your name"
+            required />
+
+          <textarea
+            class="wishes-textarea"
+            name="Wedding Wishes"
+            placeholder="Write a message for the couple"
+            required></textarea>
+
+          <button class="btn-wishes" type="submit" id="wishes-submit">
+            <span>&#9992;</span> Send wishes to Sourav &amp; Isha
+          </button>
+
+          <p class="wishes-status" id="wishes-status" hidden></p>
+        </form>
+      </div>
+
+      <!-- COUNTDOWN ANCHORED AT THE BOTTOM OF PAGE 2 -->
+      <div class="card-bottom">
+        <section class="countdown-box" aria-label="Countdown to January 26, 2027">
+          <p class="countdown-label">Counting Down to 26 January 2027</p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-unit">
+              <span class="time-value" id="days">--</span>
+              <span class="time-label">Days</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="hours">--</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="minutes">--</span>
+              <span class="time-label">Mins</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="seconds">--</span>
+              <span class="time-label">Secs</span>
+            </div>
+          </div>
+          <p class="countdown-celebrate" id="countdown-done" hidden>Today is the big day — 26 January 2027!</p>
+        </section>
+
+        <p class="footer-note">We can’t wait to celebrate with you!</p>
+      </div>
+    </div>
+  </section>
 
   <script>
     (function () {
-      // Target: January 26, 2027 at 00:00:00 in the viewer's local time zone.
-      // To lock strictly to IST (UTC+05:30), change the line below to:
-      // const targetDate = new Date("2027-01-26T00:00:00+05:30").getTime();
+      // Countdown to January 26, 2027
       const targetDate = new Date(2027, 0, 26, 0, 0, 0).getTime();
-
       const daysEl = document.getElementById("days");
       const hoursEl = document.getElementById("hours");
       const minutesEl = document.getElementById("minutes");
@@ -356,29 +548,57 @@
       }
 
       function updateCountdown() {
-        const now = Date.now();
-        const diff = targetDate - now;
-
+        const diff = targetDate - Date.now();
         if (diff <= 0) {
           gridEl.hidden = true;
           doneEl.hidden = false;
           return;
         }
-
         const totalSeconds = Math.floor(diff / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        daysEl.textContent = String(days);
-        hoursEl.textContent = pad(hours);
-        minutesEl.textContent = pad(minutes);
-        secondsEl.textContent = pad(seconds);
+        daysEl.textContent = String(Math.floor(totalSeconds / 86400));
+        hoursEl.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+        minutesEl.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+        secondsEl.textContent = pad(totalSeconds % 60);
       }
 
       updateCountdown();
       setInterval(updateCountdown, 1000);
+
+      // Wishes form submission to souravgarg78392@gmail.com and bhutoria.isha@gmail.com
+      const form = document.getElementById("wishes-form");
+      const submitBtn = document.getElementById("wishes-submit");
+      const statusEl = document.getElementById("wishes-status");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        statusEl.hidden = true;
+        statusEl.classList.remove("error");
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+
+          if (response.ok) {
+            form.reset();
+            statusEl.textContent = "Thank you! Your wishes have been sent to Sourav & Isha.";
+            statusEl.hidden = false;
+          } else {
+            throw new Error("Submission failed");
+          }
+        } catch (err) {
+          statusEl.textContent = "Could not send right now. Please try again in a moment.";
+          statusEl.classList.add("error");
+          statusEl.hidden = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>&#9992;</span> Send wishes to Sourav &amp; Isha';
+        }
+      });
     })();
   </script>
 </body>
