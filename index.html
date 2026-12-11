@@ -84,8 +84,70 @@
       font-size: 0.94rem;
       color: var(--text-muted);
       max-width: 350px;
-      margin: 0 auto 24px;
+      margin: 0 auto 20px;
       line-height: 1.6;
+    }
+
+    /* Countdown to 26th Jan 2027 */
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px 12px;
+      margin-bottom: 24px;
+    }
+
+    .countdown-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-unit {
+      background: linear-gradient(160deg, var(--pastel-blush), #ffffff);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+
+    .time-unit:nth-child(even) {
+      background: linear-gradient(160deg, var(--pastel-sage), #ffffff);
+    }
+
+    .time-value {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .countdown-celebrate {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent-rose);
+      padding: 6px 0;
     }
 
     .divider {
@@ -220,6 +282,30 @@
       Together with our families, we joyfully invite you to celebrate our wedding. Open our video invitation below for all ceremony dates, timings, and venue details.
     </p>
 
+    <!-- COUNTDOWN TO 26TH JAN 2027 -->
+    <section class="countdown-box" aria-label="Countdown to January 26, 2027">
+      <p class="countdown-label">Counting Down to 26 January 2027</p>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="time-unit">
+          <span class="time-value" id="days">--</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="hours">--</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="minutes">--</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="seconds">--</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+      <p class="countdown-celebrate" id="countdown-done" hidden>Today is the big day — 26 January 2027!</p>
+    </section>
+
     <div class="divider"></div>
 
     <!-- CLICKABLE VERTICAL INVITATION CARD -->
@@ -250,5 +336,50 @@
 
     <p class="footer-note">We can’t wait to celebrate with you!</p>
   </main>
+
+  <script>
+    (function () {
+      // Target: January 26, 2027 at 00:00:00 in the viewer's local time zone.
+      // To lock strictly to IST (UTC+05:30), change the line below to:
+      // const targetDate = new Date("2027-01-26T00:00:00+05:30").getTime();
+      const targetDate = new Date(2027, 0, 26, 0, 0, 0).getTime();
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const gridEl = document.getElementById("countdown-grid");
+      const doneEl = document.getElementById("countdown-done");
+
+      function pad(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          gridEl.hidden = true;
+          doneEl.hidden = false;
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = String(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
 </body>
 </html>
