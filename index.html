@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourav &amp; Isha — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fdf9f6;
+      --pastel-blush: #f7e6e4;
+      --pastel-sage: #e4ede6;
+      --pastel-lavender: #ebe7f3;
+      --card-surface: rgba(255, 255, 255, 0.86);
+      --text-primary: #3b3332;
+      --text-muted: #766a68;
+      --accent-rose: #c98a86;
+      --accent-sage: #6f8f7b;
+      --border-soft: rgba(201, 138, 134, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at 12% 15%, var(--pastel-blush) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, var(--pastel-sage) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, var(--pastel-lavender) 0%, transparent 50%),
+        var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .invite-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 36px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(92, 72, 69, 0.08);
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 8vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    h1 .amp {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-rose);
+      padding: 0 6px;
+    }
+
+    .subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 350px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+      margin: 0 auto 24px;
+    }
+
+    /* Responsive 9:16 Vertical Video Frame */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 177.77%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #f2eae6;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(59, 51, 50, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #d79b97, #c2807c);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 14px 24px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(194, 128, 124, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(194, 128, 124, 0.36);
+    }
+
+    .helper-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="invite-card">
+    <p class="eyebrow">You Are Cordially Invited</p>
+    <h1>Sourav <span class="amp">&amp;</span> Isha</h1>
+    <p class="subtitle">
+      Together with our families, we joyfully invite you to celebrate our wedding. Watch our video invitation below for all ceremony dates, timings, and venue details.
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- VERTICAL 9:16 VIDEO EMBED -->
+    <div class="video-frame">
+      <iframe
+        src="https://drive.google.com/file/d/1gCMTXGfpKboJMLIwlpQZKCmTE-eKqgzz/preview"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        title="Sourav &amp; Isha Wedding Invitation Video">
+      </iframe>
+    </div>
+
+    <!-- DIRECT FULL-QUALITY LINK BUTTON -->
+    <div class="actions">
+      <a
+        class="btn-primary"
+        href="https://drive.google.com/file/d/1gCMTXGfpKboJMLIwlpQZKCmTE-eKqgzz/view?usp=drivesdk"
+        target="_blank"
+        rel="noopener noreferrer">
+        Watch / Download Original Full-HD Video (180 MB)
+      </a>
+      <span class="helper-note">Opens in full quality without WhatsApp compression</span>
+    </div>
+
+    <p class="footer-note">We can’t wait to celebrate with you!</p>
+  </main>
+</body>
+</html>
