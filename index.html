@@ -17,6 +17,7 @@
       --text-primary: #3b3332;
       --text-muted: #766a68;
       --accent-rose: #c98a86;
+      --accent-gold: #b88a44;
       --accent-sage: #6f8f7b;
       --border-soft: rgba(201, 138, 134, 0.25);
     }
@@ -64,7 +65,7 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-soft);
       border-radius: 28px;
-      padding: 32px 22px;
+      padding: 28px 22px 32px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(92, 72, 69, 0.08);
       display: flex;
@@ -74,6 +75,33 @@
 
     .card-top {
       width: 100%;
+    }
+
+    /* Lord Ganesha Top Emblem */
+    .ganesha-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+
+    .ganesha-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(160deg, #fffaf4, var(--pastel-blush));
+      border: 1px solid rgba(184, 138, 68, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(184, 138, 68, 0.14);
+    }
+
+    .ganesha-img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
     }
 
     .eyebrow {
@@ -120,13 +148,13 @@
     .video-card {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 13;
+      aspect-ratio: 9 / 12.5;
       border-radius: 22px;
       overflow: hidden;
       background: linear-gradient(160deg, var(--pastel-blush), var(--pastel-lavender));
       border: 1px solid var(--border-soft);
       box-shadow: 0 12px 30px rgba(59, 51, 50, 0.08);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -330,6 +358,29 @@
       cursor: not-allowed;
     }
 
+    .wishes-status {
+      font-size: 0.85rem;
+      color: var(--accent-sage);
+      font-weight: 600;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .wishes-status.error {
+      color: #b85c57;
+    }
+
+    .fallback-link {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
     /* Countdown anchored at the bottom of Page 2 */
     .card-bottom {
       width: 100%;
@@ -412,6 +463,36 @@
   <section class="page-section" id="page-video">
     <div class="invite-card">
       <div class="card-top">
+        <!-- SMALL LORD GANESHA EMBLEM AT THE TOP -->
+        <div class="ganesha-wrap" aria-label="Shri Ganeshay Namah">
+          <div class="ganesha-badge">
+            <svg class="ganesha-img" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lord Ganesha">
+              <!-- Crown / Mukut -->
+              <path d="M24 16C26 11 38 11 40 16" stroke="#b88a44" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M27 12C29 8 35 8 37 12" stroke="#b88a44" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="7" r="1.8" fill="#c98a86"/>
+              <!-- Tilak -->
+              <path d="M32 18V23" stroke="#c98a86" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="32" cy="25.5" r="1.3" fill="#c98a86"/>
+              <!-- Ears -->
+              <path d="M21 22C14 21 12 28 15 34C17 37 21 36 22 33" stroke="#b88a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M43 22C50 21 52 28 49 34C47 37 43 36 42 33" stroke="#b88a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Forehead & Eyes -->
+              <path d="M22 21C25 17 39 17 42 21" stroke="#b88a44" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M25 26C26.5 25 28.5 25 29.5 26" stroke="#3b3332" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M34.5 26C35.5 25 37.5 25 39 26" stroke="#3b3332" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Trunk curving gracefully -->
+              <path d="M30 29C30 36 28 43 33 47C36.5 49.5 41 47.5 40 43.5C39.3 41 36.5 41.5 36.5 43.5" stroke="#b88a44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Tusks -->
+              <path d="M25 34L22.5 37.5" stroke="#b88a44" stroke-width="2" stroke-linecap="round"/>
+              <path d="M38 34L40.5 36.5" stroke="#b88a44" stroke-width="2" stroke-linecap="round"/>
+              <!-- Lotus Base -->
+              <path d="M22 54C26 51.5 38 51.5 42 54" stroke="#c98a86" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 57C29 55.5 35 55.5 38 57" stroke="#b88a44" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
         <p class="eyebrow">You Are Cordially Invited</p>
         <h1>Sourav <span class="amp">&amp;</span> Isha</h1>
         <p class="subtitle">
@@ -464,27 +545,30 @@
 
         <div class="divider"></div>
 
-        <form class="wishes-form" id="wishes-form" action="https://formsubmit.co/souravgarg78392@gmail.com" method="POST">
-          <input type="hidden" name="_cc" value="bhutoria.isha@gmail.com" />
-          <input type="hidden" name="_subject" value="New Wedding Wish for Sourav & Isha!" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
-
+        <form class="wishes-form" id="wishes-form">
           <input
             class="wishes-input"
             type="text"
-            name="Guest Name"
+            id="guest-name"
+            name="name"
             placeholder="Your name"
             required />
 
           <textarea
             class="wishes-textarea"
-            name="Wedding Wishes"
+            id="guest-message"
+            name="message"
             placeholder="Write a message for the couple"
             required></textarea>
 
           <button class="btn-wishes" type="submit" id="wishes-submit">
             <span>&#9992;</span> Send wishes to Sourav &amp; Isha
+          </button>
+
+          <p class="wishes-status" id="wishes-status" hidden></p>
+
+          <button class="fallback-link" type="button" id="mailto-fallback">
+            Or send directly via your email app
           </button>
         </form>
       </div>
@@ -551,12 +635,81 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // Instant button state on standard form submit
+      // Replace with your Web3Forms key from web3forms.com if desired
+      const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
       const form = document.getElementById("wishes-form");
+      const nameInput = document.getElementById("guest-name");
+      const messageInput = document.getElementById("guest-message");
       const submitBtn = document.getElementById("wishes-submit");
-      form.addEventListener("submit", function () {
+      const statusEl = document.getElementById("wishes-status");
+      const mailtoBtn = document.getElementById("mailto-fallback");
+
+      function openMailApp() {
+        const name = nameInput.value.trim() || "Guest";
+        const msg = messageInput.value.trim();
+        const subject = encodeURIComponent("Wedding Wish for Sourav & Isha from " + name);
+        const body = encodeURIComponent("From: " + name + "\n\n" + msg);
+        window.location.href =
+          "mailto:souravgarg78392@gmail.com?cc=bhutoria.isha@gmail.com&subject=" +
+          subject +
+          "&body=" +
+          body;
+      }
+
+      mailtoBtn.addEventListener("click", openMailApp);
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        statusEl.hidden = true;
+        statusEl.classList.remove("error");
+
+        if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
+          openMailApp();
+          statusEl.textContent = "Opening your email app addressed to Sourav & Isha...";
+          statusEl.hidden = false;
+          return;
+        }
+
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(function () {
+          controller.abort();
+        }, 8000);
+
+        try {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: "New Wedding Wish for Sourav & Isha!",
+              from_name: nameInput.value.trim(),
+              guest_name: nameInput.value.trim(),
+              message: messageInput.value.trim()
+            })
+          });
+
+          const data = await response.json();
+          if (response.ok && data.success) {
+            form.reset();
+            statusEl.textContent = "Thank you! Your wishes have been sent.";
+            statusEl.hidden = false;
+          } else {
+            throw new Error("Submit failed");
+          }
+        } catch (err) {
+          statusEl.textContent =
+            "Taking too long — tap 'Or send directly via your email app' below to send right away.";
+          statusEl.classList.add("error");
+          statusEl.hidden = false;
+        } finally {
+          clearTimeout(timeoutId);
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = "<span>&#9992;</span> Send wishes to Sourav &amp; Isha";
+        }
       });
     })();
   </script>
