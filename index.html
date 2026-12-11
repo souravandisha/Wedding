@@ -370,17 +370,6 @@
       color: #b85c57;
     }
 
-    .fallback-link {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: inherit;
-    }
-
     /* Countdown anchored at the bottom of Page 2 */
     .card-bottom {
       width: 100%;
@@ -545,19 +534,28 @@
 
         <div class="divider"></div>
 
-        <form class="wishes-form" id="wishes-form">
+        <form
+          class="wishes-form"
+          id="wishes-form"
+          action="https://formsubmit.co/ajax/souravgarg78392@gmail.com"
+          method="POST">
+          <input type="hidden" name="_cc" value="bhutoria.isha@gmail.com" />
+          <input type="hidden" name="_subject" value="New Wedding Wish for Sourav & Isha!" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+
           <input
             class="wishes-input"
             type="text"
             id="guest-name"
-            name="name"
+            name="Guest Name"
             placeholder="Your name"
             required />
 
           <textarea
             class="wishes-textarea"
             id="guest-message"
-            name="message"
+            name="Wedding Wishes"
             placeholder="Write a message for the couple"
             required></textarea>
 
@@ -566,10 +564,6 @@
           </button>
 
           <p class="wishes-status" id="wishes-status" hidden></p>
-
-          <button class="fallback-link" type="button" id="mailto-fallback">
-            Or send directly via your email app
-          </button>
         </form>
       </div>
 
@@ -635,74 +629,44 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // Replace with your Web3Forms key from web3forms.com if desired
-      const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+      // FormSubmit AJAX submission with a 6-second timeout so it never hangs
       const form = document.getElementById("wishes-form");
-      const nameInput = document.getElementById("guest-name");
-      const messageInput = document.getElementById("guest-message");
       const submitBtn = document.getElementById("wishes-submit");
       const statusEl = document.getElementById("wishes-status");
-      const mailtoBtn = document.getElementById("mailto-fallback");
-
-      function openMailApp() {
-        const name = nameInput.value.trim() || "Guest";
-        const msg = messageInput.value.trim();
-        const subject = encodeURIComponent("Wedding Wish for Sourav & Isha from " + name);
-        const body = encodeURIComponent("From: " + name + "\n\n" + msg);
-        window.location.href =
-          "mailto:souravgarg78392@gmail.com?cc=bhutoria.isha@gmail.com&subject=" +
-          subject +
-          "&body=" +
-          body;
-      }
-
-      mailtoBtn.addEventListener("click", openMailApp);
 
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
-        statusEl.hidden = true;
-        statusEl.classList.remove("error");
-
-        if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
-          openMailApp();
-          statusEl.textContent = "Opening your email app addressed to Sourav & Isha...";
-          statusEl.hidden = false;
-          return;
-        }
-
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
+        statusEl.hidden = true;
+        statusEl.classList.remove("error");
 
         const controller = new AbortController();
         const timeoutId = setTimeout(function () {
           controller.abort();
-        }, 8000);
+        }, 6000);
 
         try {
-          const response = await fetch("https://api.web3forms.com/submit", {
+          const response = await fetch(form.action, {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            signal: controller.signal,
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              subject: "New Wedding Wish for Sourav & Isha!",
-              from_name: nameInput.value.trim(),
-              guest_name: nameInput.value.trim(),
-              message: messageInput.value.trim()
-            })
+            body: new FormData(form),
+            headers: { Accept: "application/json" },
+            signal: controller.signal
           });
 
-          const data = await response.json();
-          if (response.ok && data.success) {
+          if (response.ok) {
             form.reset();
-            statusEl.textContent = "Thank you! Your wishes have been sent.";
+            statusEl.textContent =
+              "Thank you! Your wishes have been sent to Sourav & Isha.";
             statusEl.hidden = false;
           } else {
-            throw new Error("Submit failed");
+            throw new Error("Submission failed");
           }
         } catch (err) {
           statusEl.textContent =
-            "Taking too long — tap 'Or send directly via your email app' below to send right away.";
+            err && err.name === "AbortError"
+              ? "FormSubmit took too long to respond. Please try again in a moment."
+              : "Could not send right now. Please try again in a moment.";
           statusEl.classList.add("error");
           statusEl.hidden = false;
         } finally {
