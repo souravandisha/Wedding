@@ -330,17 +330,6 @@
       cursor: not-allowed;
     }
 
-    .wishes-status {
-      font-size: 0.86rem;
-      color: var(--accent-sage);
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .wishes-status.error {
-      color: #b85c57;
-    }
-
     /* Countdown anchored at the bottom of Page 2 */
     .card-bottom {
       width: 100%;
@@ -475,7 +464,7 @@
 
         <div class="divider"></div>
 
-        <form class="wishes-form" id="wishes-form" action="https://formsubmit.co/ajax/souravgarg78392@gmail.com" method="POST">
+        <form class="wishes-form" id="wishes-form" action="https://formsubmit.co/souravgarg78392@gmail.com" method="POST">
           <input type="hidden" name="_cc" value="bhutoria.isha@gmail.com" />
           <input type="hidden" name="_subject" value="New Wedding Wish for Sourav & Isha!" />
           <input type="hidden" name="_captcha" value="false" />
@@ -497,8 +486,6 @@
           <button class="btn-wishes" type="submit" id="wishes-submit">
             <span>&#9992;</span> Send wishes to Sourav &amp; Isha
           </button>
-
-          <p class="wishes-status" id="wishes-status" hidden></p>
         </form>
       </div>
 
@@ -564,40 +551,12 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // Wishes form submission to souravgarg78392@gmail.com and bhutoria.isha@gmail.com
+      // Instant button state on standard form submit
       const form = document.getElementById("wishes-form");
       const submitBtn = document.getElementById("wishes-submit");
-      const statusEl = document.getElementById("wishes-status");
-
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
+      form.addEventListener("submit", function () {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
-        statusEl.hidden = true;
-        statusEl.classList.remove("error");
-
-        try {
-          const response = await fetch(form.action, {
-            method: "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" }
-          });
-
-          if (response.ok) {
-            form.reset();
-            statusEl.textContent = "Thank you! Your wishes have been sent to Sourav & Isha.";
-            statusEl.hidden = false;
-          } else {
-            throw new Error("Submission failed");
-          }
-        } catch (err) {
-          statusEl.textContent = "Could not send right now. Please try again in a moment.";
-          statusEl.classList.add("error");
-          statusEl.hidden = false;
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<span>&#9992;</span> Send wishes to Sourav &amp; Isha';
-        }
       });
     })();
   </script>
